@@ -29,6 +29,11 @@ services:
   web:
     image: nginx:alpine
     restart: unless-stopped
+    networks:
+      default:
+        aliases:
+          # For the browser tests: Chromium 161 turns http://web into https://web.
+          - web.test
     ports:
       - "${APP_PORT:-8080}:80"
     volumes:
@@ -113,10 +118,10 @@ services:
     # `workspace` image can't run them reliably. Microsoft's official image
     # is Debian-based with every browser + OS dependency preinstalled, and
     # is dev/CI-only — never part of the application runtime.
-    image: mcr.microsoft.com/playwright:v1.65.0-noble
+    image: mcr.microsoft.com/playwright:v1.66.1-noble
     working_dir: /var/www
     environment:
-      PLAYWRIGHT_BASE_URL: http://web
+      PLAYWRIGHT_BASE_URL: http://web.test
     volumes:
       - .:/var/www:cached
       - playwright-node-modules:/var/www/node_modules

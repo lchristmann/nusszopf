@@ -24,7 +24,7 @@ final class SecurityHeaders
     /**
      * The policy's directives. Uploaded avatars are addressed through the public disk's URL, which is
      * APP_URL's (config/filesystems.php): its origin is named next to `'self'` so they still load where the
-     * application is reached under another name (the development stack's browser tests use `http://web`).
+     * application is reached under another name (the development stack's browser tests use `http://web.test`).
      *
      * @return list<string>
      */

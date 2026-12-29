@@ -51,7 +51,7 @@ Nothing High or Medium remains open.
   - the blocked-account "Das bin ich!" link;
   - the newsletter confirmation and unsubscribe links, which allow a consent forged on the victim's behalf.
 - **Fix:** `AppServiceProvider` forces the root URL and scheme to `APP_URL` in every environment except `local`.
-  The development stack is exempt because its in-container browser tests reach the app as `http://web`
+  The development stack is exempt because its in-container browser tests reach the app as `http://web.test`
   (`compose.dev.yaml`). `docs/deployment/README.md` now says that `APP_URL` must be the exact public address.
 - **Tests:** `tests/Feature/Security/HostHeaderTest.php` covers the reset, verification, newsletter and signed links,
   and a page requested under a foreign host. All five tests fail without the fix. The smoke test also checks the
@@ -323,7 +323,7 @@ Nothing needed triage. These audits do not run in CI yet; see recommendations.
 - **Dependency audits in CI:** done in P-15 (`security.yml` runs `composer audit` and `npm audit` weekly, Dependabot proposes updates), so a new advisory
   becomes visible without a manual run.
 - **Development stack:** `APP_ENV=local` does not pin URLs to `APP_URL` (SEC-01), so its in-container browser tests
-  can use `http://web`. That is development only; the production images are covered by the smoke test.
+  can use `http://web.test`. That is development only; the production images are covered by the smoke test.
 - **Contact flooding:** a project owner can still receive contact messages from senders on changing addresses, up to 10
   per 15 minutes per sender. This is historical and preserved.
 - **Username enumeration:** registration still names a taken username. This is historical (`cms.notify.error[1]`) and
