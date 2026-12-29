@@ -8,6 +8,8 @@ inline (`**Breaking:**`, `**Migration required:**`); see `docs/release/changelog
 
 ### Security
 
+- `livewire/livewire` 4.4.8→4.4.14, closing GHSA-cj62-77f8-5j8p (remote code execution through components that use
+  `WithPagination`; Nusszopf has none) and GHSA-vw9g-2c4c-g767 (changing the Host bypasses persistent middleware).
 - Dependency update closing an advisory: `phpseclib/phpseclib` 4.0.1→4.0.3 (GHSA-w3p9-g4p2-h3rr, unbounded PBKDF
   iteration count in encrypted key/PFX/CMS parsing enabling CPU-exhaustion DoS), pulled in transitively by
   `laravel/socialite`. There is no migration, no new setting and nothing to do beyond the usual upgrade
