@@ -6,18 +6,22 @@ inline (`**Breaking:**`, `**Migration required:**`); see `docs/release/changelog
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-29
+
+Security release: there is no migration, no new setting and nothing to do beyond the usual upgrade
+(`docs/handbuch/deployment.md`). A page that was already open in a browser during the upgrade has to be reloaded once:
+Livewire answers its next action with a 404, because the page lacks the origin that Livewire now checks.
+
 ### Security
 
 - `livewire/livewire` 4.4.8→4.4.14, closing GHSA-cj62-77f8-5j8p (remote code execution through components that use
   `WithPagination`; Nusszopf has none) and GHSA-vw9g-2c4c-g767 (changing the Host bypasses persistent middleware).
-- Dependency update closing an advisory: `phpseclib/phpseclib` 4.0.1→4.0.3 (GHSA-w3p9-g4p2-h3rr, unbounded PBKDF
-  iteration count in encrypted key/PFX/CMS parsing enabling CPU-exhaustion DoS), pulled in transitively by
-  `laravel/socialite`. There is no migration, no new setting and nothing to do beyond the usual upgrade
-  (`docs/handbuch/deployment.md`).
-- Dependency update closing all advisories known on 2026-12-29 except Livewire's: `laravel/framework` 13.40→13.49, the
-  Symfony components to 8.1.15, `guzzlehttp/guzzle` 8.3.1→8.9.1, `egulias/email-validator` 4.0.4→4.0.7,
-  `phpseclib/phpseclib` 4.0.3→4.0.5, `nesbot/carbon` 3.15.1→3.17.0, `league/commonmark` 2.10.7→2.12.1, `vite`
-  8.3.5→8.3.8 (build only) and others. There is no migration and no new setting.
+- `phpseclib/phpseclib` 4.0.1→4.0.5, pulled in by `laravel/socialite`, closing GHSA-w3p9-g4p2-h3rr (unbounded PBKDF
+  iteration count, CPU exhaustion) and later advisories.
+- Dependency update closing the other advisories known on 2026-12-29: `laravel/framework` 13.39→13.49, the affected Symfony
+  components to 8.1.15, `guzzlehttp/guzzle` 8.3.1→8.9.1, `egulias/email-validator` 4.0.4→4.0.7, `nesbot/carbon`
+  3.15.1→3.17.0, `league/commonmark` 2.10.7→2.12.1, `nette/utils` 4.1.6→4.1.7 and `vlucas/phpdotenv` 5.8.0→5.8.1. Other
+  minor/patch dependencies moved with them.
 
 ## [1.0.2] - 2026-11-02
 
