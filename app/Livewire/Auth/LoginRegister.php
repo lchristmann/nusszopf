@@ -102,7 +102,7 @@ class LoginRegister extends Component
         if (! $user || ! $user->password || ! Hash::check($this->loginPassword, $user->password)) {
             RateLimiter::hit($ipKey, decaySeconds: 60);
 
-            if ($user && $accountKey) {
+            if ($user) {
                 $attemptsBefore = RateLimiter::attempts($accountKey);
                 RateLimiter::hit($accountKey, decaySeconds: self::ACCOUNT_LOCK_DECAY_SECONDS);
 
@@ -121,9 +121,7 @@ class LoginRegister extends Component
 
         RateLimiter::clear($ipKey);
 
-        if ($accountKey) {
-            RateLimiter::clear($accountKey);
-        }
+        RateLimiter::clear($accountKey);
 
         Auth::login($user);
         session()->regenerate();
