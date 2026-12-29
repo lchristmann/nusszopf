@@ -12,6 +12,10 @@ inline (`**Breaking:**`, `**Migration required:**`); see `docs/release/changelog
   iteration count in encrypted key/PFX/CMS parsing enabling CPU-exhaustion DoS), pulled in transitively by
   `laravel/socialite`. There is no migration, no new setting and nothing to do beyond the usual upgrade
   (`docs/handbuch/deployment.md`).
+- Dependency update closing all advisories known on 2026-12-29 except Livewire's: `laravel/framework` 13.40→13.49, the
+  Symfony components to 8.1.15, `guzzlehttp/guzzle` 8.3.1→8.9.1, `egulias/email-validator` 4.0.4→4.0.7,
+  `phpseclib/phpseclib` 4.0.3→4.0.5, `nesbot/carbon` 3.15.1→3.17.0, `league/commonmark` 2.10.7→2.12.1, `vite`
+  8.3.5→8.3.8 (build only) and others. There is no migration and no new setting.
 
 ## [1.0.2] - 2026-11-02
 
