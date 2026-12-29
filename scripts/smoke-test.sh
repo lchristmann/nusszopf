@@ -140,7 +140,9 @@ done
 echo "$headers" | grep -qi "^X-Powered-By" && fail "a page names the PHP version (X-Powered-By)"
 echo "$headers" | grep -qi "^Server: nginx/" && fail "a page names the nginx version"
 curl -sI "$BASE/storage/avatars/smoke.txt" | grep -qi "X-Content-Type-Options: nosniff" || fail "an uploaded file is served without nosniff"
-curl -s -H "Host: evil.example" "$BASE/login" | grep -q "evil.example" && fail "a page builds links from a forged Host header"
+# Livewire (since 4.4.9) signs the page's origin into each snapshot; that one entry is not a link and is ignored here.
+curl -s -H "Host: evil.example" "$BASE/login" | sed 's|&quot;origin&quot;:&quot;http:\\/\\/evil.example&quot;||' \
+    | grep -q "evil.example" && fail "a page builds links from a forged Host header"
 
 step "Dependencies, scheduler and queue worker report healthy (they heartbeat once a minute)"
 i=0

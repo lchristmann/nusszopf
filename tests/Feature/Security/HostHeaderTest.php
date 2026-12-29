@@ -73,6 +73,10 @@ it('roots signed links, such as the unblock link, at APP_URL', function () {
 it('renders asset and Livewire URLs from APP_URL on a page requested under a foreign Host', function () {
     $html = $this->get('http://evil.example/login')->assertOk()->getContent();
 
-    expect($html)->not->toContain('evil.example')
+    // Livewire (since 4.4.9) signs the page's origin into each snapshot and refuses updates from any other host. That one
+    // memo entry is not a URL anyone follows; everything else must still be free of the foreign host.
+    $withoutOrigin = str_replace('&quot;origin&quot;:&quot;http:\\/\\/evil.example&quot;', '', $html);
+
+    expect($withoutOrigin)->not->toContain('evil.example')
         ->and($html)->toContain('data-update-uri="'.appUrl().'/');
 });
